@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIPRO CLUB — النادي السمعي البصري | جامعة محمد البشير الإبراهيمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #060b21;
+      --navy-900: #0d1847;
+      --navy-800: #172b78;
+      --burgundy-900: #4c091d;
+      --burgundy-800: #6b0f2a;
+      --burgundy-600: #9f1c41;
+      --gold-300: #f9dfa6;
+      --gold-400: #f0c97d;
+      --gold-500: #cfa049;
+      --ivory-50: #fffdf9;
+      --ivory-100: #f7f1e3;
+      --ivory-200: #e7dac0;
+      --ink-900: #10162b;
+      --ink-700: #2e3752;
+      --ink-600: #555f7d;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --shadow-elevated: 0 22px 54px rgba(6, 11, 33, 0.14);
+      --shadow-card: 0 12px 30px rgba(13, 24, 71, 0.07);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition: all 0.32s var(--ease);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--ivory-100);
+      color: var(--ink-900);
+      line-height: 1.72;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(207, 160, 73, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 92% 22%, rgba(159, 28, 65, 0.08) 0%, transparent 40%);
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(6, 11, 33, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(240, 201, 125, 0.25);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 22px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.16rem;
+      letter-spacing: 0.7px;
+      color: var(--gold-400);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: rgba(255, 253, 249, 0.84);
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-menu a {
+      color: var(--ivory-50);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: var(--transition);
+    }
+
+    .nav-menu a:hover {
+      background: rgba(240, 201, 125, 0.14);
+      color: var(--gold-400);
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(240, 201, 125, 0.42);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ivory-50);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+      color: var(--navy-950);
+      box-shadow: 0 2px 10px rgba(207, 160, 73, 0.35);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(159, 28, 65, 0.46) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(207, 160, 73, 0.22) 0%, transparent 45%),
+        linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 56%, var(--burgundy-900) 100%);
+      color: var(--ivory-50);
+      padding: 74px 0 82px;
+      overflow: hidden;
+      border-bottom: 3px solid var(--gold-500);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(240, 201, 125, 0.18);
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pulse-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(240, 201, 125, 0.45);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gold-400);
+      margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold-400);
+      animation: pulseGold 1.9s infinite;
+    }
+
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(240, 201, 125, 0.75); }
+      70% { box-shadow: 0 0 0 11px rgba(240, 201, 125, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(240, 201, 125, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 4.5vw, 3.55rem);
+      font-weight: 900;
+      line-height: 1.16;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-400), var(--gold-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255, 253, 249, 0.89);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+      color: var(--navy-950);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.96rem;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(207, 160, 73, 0.35);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(240, 201, 125, 0.48);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ivory-50);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(240, 201, 125, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(159, 28, 65, 0.45);
+      border-color: var(--gold-400);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 560px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(240, 201, 125, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--gold-400);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--gold-400);
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: rgba(255, 253, 249, 0.84);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* Emblem Stage */
+    .emblem-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+      border: 1.5px solid rgba(240, 201, 125, 0.42);
+      border-radius: var(--radius-lg);
+      padding: 36px 26px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.36);
+    }
+
+    .emblem-circle {
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 20px;
+      border-radius: 34px;
+      background: var(--navy-950);
+      border: 2.5px solid var(--gold-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+      transition: var(--transition);
+    }
+
+    .emblem-card:hover .emblem-circle {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .emblem-heading {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--gold-400);
+      margin-bottom: 6px;
+    }
+
+    .emblem-sub {
+      font-size: 0.9rem;
+      color: rgba(255, 253, 249, 0.86);
+      margin-bottom: 18px;
+    }
+
+    .track-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .track-pills span {
+      background: rgba(159, 28, 65, 0.58);
+      border: 1px solid rgba(240, 201, 125, 0.36);
+      color: var(--ivory-50);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 74px 0;
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      background: rgba(159, 28, 65, 0.1);
+      color: var(--burgundy-600);
+      border: 1px solid rgba(159, 28, 65, 0.24);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 15px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      font-weight: 900;
+      color: var(--navy-900);
+      line-height: 1.24;
+      margin-bottom: 10px;
+    }
+
+    .sec-desc {
+      color: var(--ink-600);
+      font-size: 0.99rem;
+    }
+
+    /* 5 Clubs Grid */
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .club-card {
+      background: var(--ivory-50);
+      border: 1.5px solid var(--ivory-200);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .club-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 5px;
+      background: var(--accent, linear-gradient(90deg, var(--navy-800), var(--burgundy-600)));
+    }
+
+    .club-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--gold-500);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .club-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .club-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: var(--accent, var(--navy-900));
+      color: var(--ivory-50);
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(13, 24, 71, 0.18);
+    }
+
+    .club-title {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--navy-950);
+      line-height: 1.25;
+    }
+
+    .club-tag {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--burgundy-600);
+    }
+
+    .club-desc {
+      font-size: 0.93rem;
+      color: var(--ink-700);
+      margin-top: 12px;
+    }
+
+    .club-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy-900);
+      color: var(--ivory-50);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.89rem;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold-500);
+      transition: var(--transition);
+    }
+
+    .club-btn:hover {
+      background: var(--burgundy-600);
+      color: var(--gold-300);
+    }
+
+    /* Join Form */
+    .join-band {
+      background: linear-gradient(180deg, rgba(13, 24, 71, 0.03), rgba(159, 28, 65, 0.05));
+      border-top: 1px solid var(--ivory-200);
+    }
+
+    .form-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--ivory-50);
+      border: 2px solid var(--gold-500);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy-950);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #d5c5a8;
+      background: #ffffff;
+      color: var(--ink-900);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 3px rgba(23, 43, 120, 0.14);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold-400);
+      background: linear-gradient(135deg, var(--navy-900), var(--burgundy-600));
+      color: var(--ivory-50);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: #eef4ff;
+      border: 1.5px solid var(--navy-800);
+      color: var(--navy-950);
+    }
+
+    .status-msg.err {
+      display: block;
+      background: #fff1f2;
+      border: 1.5px solid var(--burgundy-600);
+      color: var(--burgundy-800);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--navy-950);
+      color: var(--ivory-50);
+      border-top: 3px solid var(--gold-500);
+      padding: 34px 0;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-weight: 900;
+      font-size: 1.06rem;
+      color: var(--gold-400);
+      margin-bottom: 6px;
+    }
+
+    .footer-copy {
+      font-size: 0.84rem;
+      color: rgba(255, 253, 249, 0.78);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav-menu {
+        display: none;
+      }
+      .stats-row,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-box {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body dir="rtl">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UNIPRO CLUB Logo">
+          <rect x="6" y="6" width="108" height="108" rx="26" fill="#172b78" stroke="#f0c97d" stroke-width="4" />
+          <path d="M22 30 H66 C82 30 92 39 92 52 C92 65 82 74 66 74 H40 V94 H22 Z" fill="#9f1c41" stroke="#fffdf9" stroke-width="3" stroke-linejoin="round" />
+          <rect x="28" y="36" width="6" height="6" rx="1.5" fill="#f0c97d" />
+          <rect x="39" y="36" width="6" height="6" rx="1.5" fill="#f0c97d" />
+          <rect x="50" y="36" width="6" height="6" rx="1.5" fill="#f0c97d" />
+          <rect x="61" y="36" width="6" height="6" rx="1.5" fill="#f0c97d" />
+          <path d="M40 46 H64 C70 46 74 49 74 52 C74 55 70 58 64 58 H40 Z" fill="#fffdf9" />
+          <polygon points="68,66 96,80 68,94" fill="#f0c97d" stroke="#060b21" stroke-width="2.5" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <div class="brand-title">UNIPRO CLUB</div>
+          <div class="brand-sub" data-i18n="brandSub">النادي السمعي البصري — جامعة محمد البشير الإبراهيمي</div>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-menu">
+          <a href="#clubs" data-i18n="navClubs">الأندية الخمسة</a>
+          <a href="#join" data-i18n="navJoin">انضم إلينا</a>
+        </nav>
+
+        <div class="lang-pill">
+          <button type="button" id="btn-ar" class="lang-btn active" onclick="setLang('ar')">AR</button>
+          <button type="button" id="btn-fr" class="lang-btn" onclick="setLang('fr')">FR</button>
+          <button type="button" id="btn-en" class="lang-btn" onclick="setLang('en')">ENG</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pulse-badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="heroBadge">المظلة الجامعية للإبداع السمعي البصري والرقمي</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="heroTitle">
+          نصنع الصورة، نُتقن الصوت، ونقود <span>الإبداع الطلابي</span>
+        </h1>
+
+        <p class="hero-desc" data-i18n="heroDesc">
+          النادي السمعي البصري Unipro بجامعة محمد البشير الإبراهيمي هو الحاضنة الطلابية التي تجمع خمسة أندية متخصصة في الرقمنة، التنشيط، الإنشاد، القرآن الكريم، والتصوير والمونتاج.
+        </p>
+
+        <div class="hero-btns">
+          <a href="#clubs" class="btn-primary" data-i18n="ctaClubs">استكشف الأندية الخمسة</a>
+          <a href="#join" class="btn-secondary" data-i18n="ctaJoin">سجّل عضويتك الآن</a>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-val">05</div>
+            <div class="stat-lbl" data-i18n="stat1">أندية متخصصة</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">360°</div>
+            <div class="stat-lbl" data-i18n="stat2">إنتاج وتغطية شاملة</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">UNIPRO</div>
+            <div class="stat-lbl" data-i18n="stat3">جامعة برج بوعريريج</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="emblem-card">
+        <div class="emblem-circle">
+          <svg width="86" height="86" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 28 H66 C82 28 92 37 92 50 C92 63 82 72 66 72 H40 V94 H22 Z" fill="#9f1c41" stroke="#fffdf9" stroke-width="3.5" stroke-linejoin="round" />
+            <rect x="28" y="34" width="6" height="6" rx="1.5" fill="#f0c97d" />
+            <rect x="39" y="34" width="6" height="6" rx="1.5" fill="#f0c97d" />
+            <rect x="50" y="34" width="6" height="6" rx="1.5" fill="#f0c97d" />
+            <rect x="61" y="34" width="6" height="6" rx="1.5" fill="#f0c97d" />
+            <path d="M40 44 H64 C70 44 74 47 74 50 C74 53 70 56 64 56 H40 Z" fill="#fffdf9" />
+            <polygon points="68,64 98,79 68,94" fill="#f0c97d" stroke="#060b21" stroke-width="2.5" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="emblem-heading">UNIPRO CLUB</div>
+        <div class="emblem-sub" data-i18n="emblemSub">منصة تجمع المواهب الجامعية تحت سقف واحد</div>
+        <div class="track-pills">
+          <span>Digix</span>
+          <span>VOX</span>
+          <span>ARIA</span>
+          <span>AYAT</span>
+          <span>CINEPIX</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Clubs -->
+  <section id="clubs" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker" data-i18n="clubsKicker">منظومة UNIPRO المتكاملة</span>
+        <h2 class="sec-title" data-i18n="clubsTitle">الأندية الطلابية الخمسة التابعة للنادي</h2>
+        <p class="sec-desc" data-i18n="clubsDesc">
+          اختر المسار الذي يعبّر عن شغفك وانتقل مباشرة إلى بوابة كل نادٍ للتعرف على برامجه وأنشطته.
+        </p>
+      </div>
+
+      <div class="clubs-grid">
+        <article class="club-card reveal" style="--accent: linear-gradient(135deg, #0f172a, #2563eb);">
+          <div>
+            <div class="club-header">
+              <div class="club-badge">DX</div>
+              <div>
+                <h3 class="club-title">Digix Club</h3>
+                <div class="club-tag" data-i18n="dxTag">للرقمنة والتصميم الغرافيكي</div>
+              </div>
+            </div>
+            <p class="club-desc" data-i18n="dxDesc">
+              نادي البرمجة، تطوير الويب، التصميم الغرافيكي، وصناعة الحلول الرقمية الحديثة داخل الجامعة.
+            </p>
+          </div>
+          <a href="#" id="link-digix" class="club-btn" data-i18n="visitBtn">دخول بوابة النادي</a>
+        </article>
+
+        <article class="club-card reveal" style="--accent: linear-gradient(135deg, #4e2c1b, #9e6231);">
+          <div>
+            <div class="club-header">
+              <div class="club-badge">VX</div>
+              <div>
+                <h3 class="club-title">VOX Club</h3>
+                <div class="club-tag" data-i18n="vxTag">للتنشيط والتقديم</div>
+              </div>
+            </div>
+            <p class="club-desc" data-i18n="vxDesc">
+              نادي التقديم المسرحي، إدارة الندوات، التعليق الصوتي، وبناء الحضور الواثق أمام الجمهور.
+            </p>
+          </div>
+          <a href="#" id="link-vox" class="club-btn" data-i18n="visitBtn">دخول بوابة النادي</a>
+        </article>
+
+        <article class="club-card reveal" style="--accent: linear-gradient(135deg, #581c87, #be185d);">
+          <div>
+            <div class="club-header">
+              <div class="club-badge">AR</div>
+              <div>
+                <h3 class="club-title">ARIA / Area Club</h3>
+                <div class="club-tag" data-i18n="arTag">للإنشاد والموسيقى</div>
+              </div>
+            </div>
+            <p class="club-desc" data-i18n="arDesc">
+              مساحة فنية راقية للإنشاد الجماعي، الأداء الصوتي الملتزم، والعروض الموسيقية في التظاهرات الجامعية.
+            </p>
+          </div>
+          <a href="#" id="link-aria" class="club-btn" data-i18n="visitBtn">دخول بوابة النادي</a>
+        </article>
+
+        <article class="club-card reveal" style="--accent: linear-gradient(135deg, #064e3b, #b45309);">
+          <div>
+            <div class="club-header">
+              <div class="club-badge">AY</div>
+              <div>
+                <h3 class="club-title">AYAT Club</h3>
+                <div class="club-tag" data-i18n="ayTag">للقرآن الكريم</div>
+              </div>
+            </div>
+            <p class="club-desc" data-i18n="ayDesc">
+              نادي العناية بالقرآن الكريم حفظاً وتجويداً وتدبراً، وتنظيم المسابقات واللقاءات القرآنية بالجامعة.
+            </p>
+          </div>
+          <a href="#" id="link-ayat" class="club-btn" data-i18n="visitBtn">دخول بوابة النادي</a>
+        </article>
+
+        <article class="club-card reveal" style="--accent: linear-gradient(135deg, #6b0f2a, #172b78);">
+          <div>
+            <div class="club-header">
+              <div class="club-badge">CP</div>
+              <div>
+                <h3 class="club-title">CINEPIX Club</h3>
+                <div class="club-tag" data-i18n="cpTag">للتصوير والمونتاج</div>
+              </div>
+            </div>
+            <p class="club-desc" data-i18n="cpDesc">
+              نادي التصوير الفوتوغرافي والسينمائي، الإخراج، المونتاج، وتوثيق كبرى الفعاليات الجامعية باحترافية.
+            </p>
+          </div>
+          <a href="#" id="link-cinepix" class="club-btn" data-i18n="visitBtn">دخول بوابة النادي</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Form -->
+  <section id="join" class="section join-band">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker" data-i18n="joinKicker">ابدأ رحلتك معنا</span>
+        <h2 class="sec-title" data-i18n="joinTitle">طلب الانضمام أو التواصل مع Unipro</h2>
+        <p class="sec-desc" data-i18n="joinDesc">
+          املأ بياناتك واختر النادي الذي ترغب في الالتحاق به، وسيصلك الرد عبر بريدك الإلكتروني أو هاتفك.
+        </p>
+      </div>
+
+      <div class="form-box reveal">
+        <form id="uniproForm" onsubmit="submitUniproForm(event)" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="uName" data-i18n="fName">الاسم الكامل *</label>
+              <input type="text" id="uName" required placeholder="أدخل اسمك الكامل" />
+            </div>
+
+            <div class="field">
+              <label for="uContact" data-i18n="fContact">البريد الإلكتروني أو رقم الهاتف *</label>
+              <input type="text" id="uContact" required placeholder="example@email.com أو 05xxxxxxxx" />
+            </div>
+
+            <div class="field">
+              <label for="uDept" data-i18n="fDept">الكلية / التخصص *</label>
+              <input type="text" id="uDept" required placeholder="مثال: علوم وتكنولوجيا / إعلام واتصال" />
+            </div>
+
+            <div class="field">
+              <label for="uClub" data-i18n="fClub">النادي المفضل للانضمام *</label>
+              <select id="uClub" required>
+                <option value="Digix Club">Digix Club — الرقمنة والتصميم</option>
+                <option value="VOX Club">VOX Club — التنشيط والتقديم</option>
+                <option value="ARIA / Area Club">ARIA / Area Club — الإنشاد والموسيقى</option>
+                <option value="AYAT Club">AYAT Club — القرآن الكريم</option>
+                <option value="CINEPIX Club">CINEPIX Club — التصوير والمونتاج</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <button type="submit" id="uSubmit" class="submit-btn" data-i18n="fBtn">إرسال طلب الانضمام</button>
+            </div>
+          </div>
+
+          <div id="uStatus" class="status-msg" role="alert"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">UNIPRO CLUB — النادي السمعي البصري | جامعة محمد البشير الإبراهيمي</div>
+      <div class="footer-copy">© 2026 UNIPRO Audiovisual Club — All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <script>
+    const WEB3FORMS_KEY = "cc914733-643a-446d-9854-2f060d01ac73";
+
+    // ضع هنا روابط الأندية الخمسة فور نشر كل منها:
+    const CLUB_URLS = {
+      digix: "https://gmohammedanes.github.io/DigixSite/",
+      vox: "https://gmohammedanes.github.io/VOX/",
+      aria: "https://gmohammedanes.github.io/Area/",
+      ayat: "https://gmohammedanes.github.io/AyatClub/",
+      cinepix: "https://gmohammedanes.github.io/Cinepix/"
+    };
+
+    Object.entries(CLUB_URLS).forEach(([key, url]) => {
+      const el = document.getElementById("link-" + key);
+      if (el) el.href = url;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    const i18n = {
+      ar: {
+        dir: "rtl", lang: "ar",
+        brandSub: "النادي السمعي البصري — جامعة محمد البشير الإبراهيمي",
+        navClubs: "الأندية الخمسة", navJoin: "انضم إلينا",
+        heroBadge: "المظلة الجامعية للإبداع السمعي البصري والرقمي",
+        heroTitle: "نصنع الصورة، نُتقن الصوت، ونقود <span>الإبداع الطلابي</span>",
+        heroDesc: "النادي السمعي البصري Unipro بجامعة محمد البشير الإبراهيمي هو الحاضنة الطلابية التي تجمع خمسة أندية متخصصة في الرقمنة، التنشيط، الإنشاد، القرآن الكريم، والتصوير والمونتاج.",
+        ctaClubs: "استكشف الأندية الخمسة", ctaJoin: "سجّل عضويتك الآن",
+        stat1: "أندية متخصصة", stat2: "إنتاج وتغطية شاملة", stat3: "جامعة برج بوعريريج",
+        emblemSub: "منصة تجمع المواهب الجامعية تحت سقف واحد",
+        clubsKicker: "منظومة UNIPRO المتكاملة",
+        clubsTitle: "الأندية الطلابية الخمسة التابعة للنادي",
+        clubsDesc: "اختر المسار الذي يعبّر عن شغفك وانتقل مباشرة إلى بوابة كل نادٍ للتعرف على برامجه وأنشطته.",
+        dxTag: "للرقمنة والتصميم الغرافيكي",
+        dxDesc: "نادي البرمجة، تطوير الويب، التصميم الغرافيكي، وصناعة الحلول الرقمية الحديثة داخل الجامعة.",
+        vxTag: "للتنشيط والتقديم",
+        vxDesc: "نادي التقديم المسرحي، إدارة الندوات، التعليق الصوتي، وبناء الحضور الواثق أمام الجمهور.",
+        arTag: "للإنشاد والموسيقى",
+        arDesc: "مساحة فنية راقية للإنشاد الجماعي، الأداء الصوتي الملتزم، والعروض الموسيقية في التظاهرات الجامعية.",
+        ayTag: "للقرآن الكريم",
+        ayDesc: "نادي العناية بالقرآن الكريم حفظاً وتجويداً وتدبراً، وتنظيم المسابقات واللقاءات القرآنية بالجامعة.",
+        cpTag: "للتصوير والمونتاج",
+        cpDesc: "نادي التصوير الفوتوغرافي والسينمائي، الإخراج، المونتاج، وتوثيق كبرى الفعاليات الجامعية باحترافية.",
+        visitBtn: "دخول بوابة النادي",
+        joinKicker: "ابدأ رحلتك معنا", joinTitle: "طلب الانضمام أو التواصل مع Unipro",
+        joinDesc: "املأ بياناتك واختر النادي الذي ترغب في الالتحاق به، وسيصلك الرد عبر بريدك الإلكتروني أو هاتفك.",
+        fName: "الاسم الكامل *", fContact: "البريد الإلكتروني أو رقم الهاتف *",
+        fDept: "الكلية / التخصص *", fClub: "النادي المفضل للانضمام *",
+        fBtn: "إرسال طلب الانضمام",
+        okMsg: "تم استلام طلبك بنجاح! سيتواصل معك فريق Unipro قريباً.",
+        errMsg: "تعذر إرسال الطلب حالياً. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.",
+        reqMsg: "يرجى ملء جميع الحقول المطلوبة قبل الإرسال."
+      },
+      fr: {
+        dir: "ltr", lang: "fr",
+        brandSub: "Club Audiovisuel — Université Mohamed El Bachir El Ibrahimi",
+        navClubs: "Les 5 Clubs", navJoin: "Rejoindre",
+        heroBadge: "ÉCOSYSTÈME UNIVERSITAIRE AUDIOVISUEL & NUMÉRIQUE",
+        heroTitle: "Créer l'image, sublimer le son et propulser <span>le talent étudiant</span>",
+        heroDesc: "Le Club Audiovisuel Unipro de l'Université Mohamed El Bachir El Ibrahimi fédère cinq clubs spécialisés dans le numérique, l'animation, le chant, le Saint Coran et la production vidéo.",
+        ctaClubs: "Découvrir les 5 Clubs", ctaJoin: "Rejoindre Unipro",
+        stat1: "Clubs spécialisés", stat2: "Production créative", stat3: "Université de BBA",
+        emblemSub: "La plateforme qui unit les talents universitaires",
+        clubsKicker: "ÉCOSYSTÈME UNIPRO",
+        clubsTitle: "Les Cinq Clubs Étudiants Affiliés",
+        clubsDesc: "Choisissez votre domaine de passion et accédez directement au portail dédié de chaque club.",
+        dxTag: "Numérisation & Design Graphique",
+        dxDesc: "Développement web, programmation, design graphique et solutions numériques innovantes.",
+        vxTag: "Animation & Présentation",
+        vxDesc: "Animation d'événements, prise de parole en public, voix-off et maîtrise scénique.",
+        arTag: "Chant & Musique",
+        arDesc: "Espace artistique dédié au chant choral, à l'expression vocale et aux spectacles culturels.",
+        ayTag: "Saint Coran",
+        ayDesc: "Apprentissage, récitation, concours coraniques et rencontres spirituelles au sein du campus.",
+        cpTag: "Photographie & Montage",
+        cpDesc: "Photographie, réalisation vidéo, montage et couverture médiatique des grands événements.",
+        visitBtn: "Accéder au Portail du Club",
+        joinKicker: "REJOIGNEZ L'AVENTURE", joinTitle: "Adhésion & Contact Unipro",
+        joinDesc: "Remplissez vos informations et choisissez le club qui correspond à votre passion.",
+        fName: "Nom complet *", fContact: "Email ou Téléphone *",
+        fDept: "Faculté / Spécialité *", fClub: "Club souhaité *",
+        fBtn: "Envoyer ma Demande",
+        okMsg: "Votre demande a bien été envoyée ! L'équipe Unipro vous contactera prochainement.",
+        errMsg: "Erreur lors de l'envoi. Veuillez vérifier votre connexion et réessayer.",
+        reqMsg: "Veuillez remplir tous les champs obligatoires."
+      },
+      en: {
+        dir: "ltr", lang: "en",
+        brandSub: "Audiovisual Club — Mohamed El Bachir El Ibrahimi University",
+        navClubs: "Five Clubs", navJoin: "Join Us",
+        heroBadge: "UNIVERSITY HUB FOR AUDIOVISUAL & DIGITAL CREATIVITY",
+        heroTitle: "Crafting Visuals, Mastering Sound, Driving <span>Student Innovation</span>",
+        heroDesc: "Unipro Audiovisual Club at Mohamed El Bachir El Ibrahimi University unites five specialized student clubs in digitalization, hosting, nasheed, Holy Quran, and filmmaking.",
+        ctaClubs: "Explore the 5 Clubs", ctaJoin: "Apply Now",
+        stat1: "Specialized Clubs", stat2: "Full Media Production", stat3: "BBA University",
+        emblemSub: "One unified platform for campus creators",
+        clubsKicker: "THE UNIPRO ECOSYSTEM",
+        clubsTitle: "Five Affiliated Student Clubs",
+        clubsDesc: "Pick the creative track that matches your passion and enter each club's dedicated portal.",
+        dxTag: "Digitalization & Graphic Design",
+        dxDesc: "Web development, coding, graphic branding, and modern digital solutions on campus.",
+        vxTag: "Hosting & Presentation",
+        vxDesc: "Stage hosting, event moderation, voice-over artistry, and confident public speaking.",
+        arTag: "Nasheed & Music",
+        arDesc: "Artistic space for vocal ensembles, purposeful nasheed, and live campus performances.",
+        ayTag: "Holy Quran",
+        ayDesc: "Dedicated to Quran recitation, tajweed, competitions, and spiritual campus gatherings.",
+        cpTag: "Photography & Video Editing",
+        cpDesc: "Photography, cinematography, video editing, and professional event coverage.",
+        visitBtn: "Enter Club Portal",
+        joinKicker: "START YOUR JOURNEY", joinTitle: "Join or Contact Unipro",
+        joinDesc: "Fill in your details and select the club you want to join.",
+        fName: "Full Name *", fContact: "Email or Phone *",
+        fDept: "Faculty / Major *", fClub: "Preferred Club *",
+        fBtn: "Submit Application",
+        okMsg: "Application received! The Unipro team will reach out to you soon.",
+        errMsg: "Could not submit right now. Please check your connection and try again.",
+        reqMsg: "Please fill in all required fields."
+      }
+    };
+
+    let currentLang = "ar";
+
+    function setLang(l) {
+      currentLang = l;
+      const d = i18n[l];
+      document.body.setAttribute("dir", d.dir);
+      document.documentElement.setAttribute("lang", d.lang);
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("btn-" + l).classList.add("active");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.innerHTML = d[k];
+      });
+    }
+
+    async function submitUniproForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById("uSubmit");
+      const status = document.getElementById("uStatus");
+      const d = i18n[currentLang];
+
+      const name = document.getElementById("uName").value.trim();
+      const contact = document.getElementById("uContact").value.trim();
+      const department = document.getElementById("uDept").value.trim();
+      const club = document.getElementById("uClub").value;
+
+      if (!name || !contact || !department) {
+        status.className = "status-msg err";
+        status.textContent = d.reqMsg;
+        return;
+      }
+
+      btn.disabled = true;
+      status.className = "status-msg";
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: "New Unipro Club Application",
+            from_name: "UNIPRO Main Portal",
+            name,
+            contact,
+            department,
+            club
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          status.className = "status-msg ok";
+          status.textContent = d.okMsg;
+          e.target.reset();
+        } else {
+          throw new Error();
+        }
+      } catch {
+        status.className = "status-msg err";
+        status.textContent = d.errMsg;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
