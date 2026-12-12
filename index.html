@@ -1450,10 +1450,25 @@
           })
         });
         const data = await res.json();
-        if (res.ok && data.success) {
-          status.className = "status-msg ok";
-          status.textContent = d.okMsg;
-          e.target.reset();
+  if (res.ok && data.success) { 
+    try {
+      await fetch("https://unipro-club.app.n8n.cloud/webhook/5eb53e3c-923d-49de-af57-26a10ff1ca3e", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email: contact,
+          club
+        })
+      });
+    } catch (webhookErr) {
+      console.error("n8n webhook error:", webhookErr);
+    }
+
+    status.className = "status-msg ok";
+    status.textContent = d.okMsg;
+    e.target.reset();
+  }  .
         } else {
           throw new Error();
         }
